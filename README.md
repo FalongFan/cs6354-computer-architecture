@@ -4,6 +4,40 @@ UVA, Fall 2026. Assignments and group work, newest first.
 
 ---
 
+## AI Accelerator Briefing: AWS Inferentia2
+
+Mingjia Shi, Falong Fan, Jianyu Luo
+
+Slides: [Google Slides](https://docs.google.com/presentation/d/1xDAJeHzLXO2p4knNGwz2WNp80DO5boM2Wjb8TMMXhbs/edit?usp=sharing)
+
+Inferentia2 is AWS's second-generation inference accelerator. Each chip has two
+NeuronCore-v2 cores and 32 GiB of HBM, and customers rent it as EC2 Inf2 instances
+with up to twelve chips connected by NeuronLink-v2. Our briefing follows a matrix
+multiplication through one NeuronCore: the 128 x 128 systolic array in the Tensor
+Engine, the software-managed SBUF and PSUM buffers and the DMA transfers that feed
+them, and the Vector, Scalar, and GpSimd engines that handle the rest of a layer.
+We then cover the Neuron software stack, multi-chip scaling, and how Inferentia2's
+compile-time scheduling differs from a GPU's run-time warp switching.
+
+### Sources
+
+Primary:
+
+- AWS Neuron, "Trainium/Inferentia2 Architecture Guide for NKI" — [link](https://awsdocs-neuron.readthedocs-hosted.com/en/v2.29.1/nki/guides/architecture/trainium_inferentia2_arch.html) — compute engines, SBUF/PSUM, Tensor Engine layout, data movement
+- AWS Neuron, "Inferentia2 Architecture" — [link](https://awsdocs-neuron.readthedocs-hosted.com/en/v2.29.1/about-neuron/arch/neuron-hardware/inferentia2.html) — chip specifications, HBM, DMA, NeuronLink-v2
+- AWS Neuron, "NeuronCore-v2 Architecture" — [link](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/neuron-core-v2.html) — per-engine roles and throughput
+- AWS Neuron, "Amazon EC2 Inf2 Architecture" — [link](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inf2-arch.html) — instance sizes and chip-to-chip topology
+- Amazon EC2 Inf2 instances — [link](https://aws.amazon.com/ec2/instance-types/inf2/) — instance configurations and product claims
+
+Background:
+
+- AWS Neuron, "Inferentia Architecture" — [link](https://awsdocs-neuron.readthedocs-hosted.com/en/v2.33.0/about-neuron/arch/neuron-hardware/inferentia.html) — first-generation chip for comparison
+- AWS Neuron, "What is AWS Neuron?" — [link](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/what-is-neuron.html) — compiler, runtime, NKI, software stack
+- AWS Neuron announcements on NxD Inference and Torch/XLA inference maintenance mode, 2026 — [link](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/announcements/neuron2.x/announce-eos-nxdi-nxd-core-inference.html) — current software support status for Inf2
+- NVIDIA, "CUDA Programming Guide: Programming Model" — [link](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html) — GPU comparison
+
+---
+
 ## GPU Briefing: The Apple M5 GPU
 
 Jianyu Luo, Mingjia Shi, Falong Fan
